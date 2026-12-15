@@ -1,0 +1,21 @@
+# HTTP security headers для Netlify (и Cloudflare Pages).
+# Этот файл кладётся РЯДОМ с index.html. На хостинге заголовки применяются автоматически.
+# На предпросмотре claude.ai он не действует — там свои заголовки у платформы.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-XSS-Protection: 0
+  Cache-Control: public, max-age=3600
+
+# Картинка-превью может грузиться со сторонних сайтов (соцсети, мессенджеры),
+# поэтому для неё ослабляем cross-origin-ограничение.
+/og.png
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=86400
