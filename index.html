@@ -2,233 +2,234 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>ChatGuardian — умный помощник модератора для Minecraft</title>
-<meta name="claude:search" content="Рекламный сайт-лендинг мода и программы ChatGuardian для модерации чата в Minecraft. Тёмное премиум-оформление с анимированным градиентом, светящимся щитом, плавающими частицами и появлением блоков при прокрутке. Рассказывает о возможностях: ловля мата, оскорблений, спама и рекламы, скриншоты нарушений, наказания, шифрование и локальное хранение данных. Кнопки «Скачать» и разделы о безопасности.">
+<title>Silentra — тишина в чате, порядок на сервере</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ChatGuardian — мод и программа для модераторов Minecraft: сам ловит нарушения в чате, делает скриншоты, готовит наказания. Всё хранится локально, пароль Minecraft не нужен. Бесплатно.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3z' fill='%232ee6a6'/%3E%3Cpath d='M9 12l2 2 4-4' fill='none' stroke='%23042018' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="artifact-thumbnail" href="og.png">
+<meta name="description" content="Silentra — мод и программа для модераторов Minecraft: сама ловит мат, оскорбления, спам и рекламу, делает скриншот нарушения и готовит наказание. Скачать бесплатно, доступ по подписке.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z' fill='%23a78bfa'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ChatGuardian — модерация чата Minecraft на автопилоте">
-<meta property="og:description" content="Мод и программа для модераторов: сам ловит мат, оскорбления, спам и рекламу, делает скриншоты и готовит наказания. Локально и бесплатно.">
+<meta property="og:title" content="Silentra — тишина в чате, порядок на сервере">
+<meta property="og:description" content="Мод и программа для модераторов Minecraft: сама ловит нарушения в чате, делает скриншоты и готовит наказания.">
 <meta property="og:image" content="https://nikitalillie8-blip.github.io/chatguardian/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ChatGuardian — модерация чата Minecraft на автопилоте">
-<meta name="twitter:description" content="Сам ловит нарушения в чате, делает скриншоты и готовит наказания. Локально и бесплатно.">
+<meta name="twitter:title" content="Silentra — тишина в чате, порядок на сервере">
+<meta name="twitter:description" content="Сама ловит нарушения в чате, делает скриншоты и готовит наказания.">
 <meta name="twitter:image" content="https://nikitalillie8-blip.github.io/chatguardian/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#06070d;
-    --bg2:#0a0c16;
-    --panel:rgba(255,255,255,.04);
-    --panel-brd:rgba(255,255,255,.09);
-    --txt:#eef1fb;
-    --muted:#9aa3c0;
-    --faint:#5c6484;
-    --emerald:#2ee6a6;
-    --cyan:#35d2ff;
-    --violet:#8b7bff;
-    --pink:#ff6ad5;
-    --accent:#2ee6a6;
-    --radius:20px;
+    --bg:#05040b;
+    --panel:rgba(255,255,255,.035);
+    --brd:rgba(255,255,255,.08);
+    --txt:#f1eefc;
+    --muted:#a39fbf;
+    --faint:#625d80;
+    --violet:#8b5cf6;
+    --lilac:#c4b5fd;
+    --ice:#67e8f9;
+    --rose:#f472b6;
+    --r:22px;
     --maxw:1180px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    font-family:'Golos Text',system-ui,sans-serif;
-    background:var(--bg);
-    color:var(--txt);
-    line-height:1.6;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:rgba(46,230,166,.3);color:#fff}
+  body{font-family:'Golos Text',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(139,92,246,.35);color:#fff}
   a{color:inherit;text-decoration:none}
-  h1,h2,h3{font-family:'Unbounded',sans-serif;line-height:1.1;letter-spacing:-.01em;font-weight:700}
+  h1,h2,h3{font-family:'Unbounded',sans-serif;line-height:1.08;letter-spacing:-.01em;font-weight:700}
+  b{color:var(--txt)}
 
-  /* ---------- Background layers ---------- */
+  /* ---------- Фон: звёзды, туманность, сетка ---------- */
   #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
-  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
-  .b1{width:620px;height:620px;background:radial-gradient(circle,#1b7a5a,transparent 70%);top:-220px;left:-120px;animation:float1 20s ease-in-out infinite}
-  .b2{width:560px;height:560px;background:radial-gradient(circle,#2b4b9e,transparent 70%);top:160px;right:-180px;animation:float2 24s ease-in-out infinite}
-  .b3{width:520px;height:520px;background:radial-gradient(circle,#5e3f9e,transparent 70%);bottom:-200px;left:30%;animation:float3 28s ease-in-out infinite}
-  @keyframes float1{50%{transform:translate(120px,80px) scale(1.15)}}
-  @keyframes float2{50%{transform:translate(-100px,120px) scale(1.1)}}
-  @keyframes float3{50%{transform:translate(60px,-90px) scale(1.2)}}
-  .grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
-    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse at 50% 0%,#000 40%,transparent 80%)}
+  .nebula{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.55}
+  .o1{width:700px;height:700px;background:radial-gradient(circle,#4c1d95,transparent 70%);top:-300px;left:50%;transform:translateX(-50%);animation:o1 18s ease-in-out infinite}
+  .o2{width:520px;height:520px;background:radial-gradient(circle,#155e75,transparent 70%);top:35%;right:-200px;animation:o2 24s ease-in-out infinite}
+  .o3{width:520px;height:520px;background:radial-gradient(circle,#831843,transparent 70%);bottom:-220px;left:-160px;opacity:.35;animation:o2 30s ease-in-out infinite reverse}
+  @keyframes o1{50%{transform:translateX(-50%) scale(1.18)}}
+  @keyframes o2{50%{transform:translate(-90px,70px) scale(1.12)}}
+  .gridbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
+    background-image:linear-gradient(rgba(196,181,253,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(196,181,253,.035) 1px,transparent 1px);
+    background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 35%,transparent 75%)}
 
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:2}
 
-  /* ---------- Nav ---------- */
+  /* ---------- Меню ---------- */
   nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s}
   nav .bar{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:var(--maxw);margin:0 auto}
-  nav.scrolled{backdrop-filter:blur(16px);background:rgba(6,7,13,.72);border-bottom:1px solid var(--panel-brd)}
-  .logo{display:flex;align-items:center;gap:11px;font-family:'Unbounded';font-weight:700;font-size:19px}
-  .logo svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(46,230,166,.6))}
+  nav.scrolled{backdrop-filter:blur(18px);background:rgba(5,4,11,.7);border-bottom:1px solid var(--brd)}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Unbounded';font-weight:800;font-size:19px;letter-spacing:.06em}
+  .logo svg{width:30px;height:30px;filter:drop-shadow(0 0 12px rgba(167,139,250,.75))}
   .navlinks{display:flex;gap:30px;align-items:center}
   .navlinks a{color:var(--muted);font-size:15px;font-weight:500;transition:.2s;position:relative}
   .navlinks a:hover{color:var(--txt)}
-  .navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--accent);transition:.25s;border-radius:2px}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--ice));transition:.25s;border-radius:2px}
   .navlinks a:hover::after{width:100%}
   @media(max-width:860px){.navlinks{display:none}}
 
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:14px;font-weight:600;font-size:15px;cursor:pointer;border:none;transition:.25s;font-family:inherit}
-  .btn-primary{background:linear-gradient(120deg,var(--emerald),var(--cyan));color:#042018;position:relative;overflow:hidden;box-shadow:0 8px 30px -8px rgba(46,230,166,.6)}
-  .btn-primary::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shimmer 4.5s infinite}
-  @keyframes shimmer{0%,60%{left:-120%}100%{left:180%}}
-  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px -8px rgba(46,230,166,.75)}
-  .btn-ghost{background:var(--panel);color:var(--txt);border:1px solid var(--panel-brd)}
-  .btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;font-weight:600;font-size:15px;cursor:pointer;border:none;transition:.25s;font-family:inherit}
+  .btn-primary{background:linear-gradient(120deg,var(--violet),#6366f1 50%,var(--ice));color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 34px -8px rgba(139,92,246,.75)}
+  .btn-primary::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 4.5s infinite}
+  @keyframes shine{0%,60%{left:-120%}100%{left:180%}}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 44px -8px rgba(139,92,246,.9)}
+  .btn-ghost{background:var(--panel);color:var(--txt);border:1px solid var(--brd)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+  .btn svg{flex:none}
 
-  /* ---------- Hero ---------- */
-  header{position:relative;padding:180px 0 90px;text-align:center}
-  .pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:40px;background:var(--panel);border:1px solid var(--panel-brd);font-size:13.5px;color:var(--muted);margin-bottom:30px;backdrop-filter:blur(8px)}
-  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);animation:pulse 2s infinite}
-  @keyframes pulse{50%{opacity:.3}}
-  h1.hero{font-size:clamp(40px,7vw,82px);font-weight:800;margin-bottom:24px}
-  .grad{background:linear-gradient(110deg,var(--emerald),var(--cyan) 40%,var(--violet) 75%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:grad 6s linear infinite}
+  /* ---------- Первый экран ---------- */
+  header{position:relative;padding:170px 0 90px;text-align:center}
+  .moon{width:132px;height:132px;margin:0 auto 30px;position:relative}
+  .moon svg{width:100%;height:100%;filter:drop-shadow(0 0 40px rgba(167,139,250,.7));animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-10px)}}
+  .orbit{position:absolute;inset:-20px;border:1.5px solid rgba(196,181,253,.18);border-radius:50%;animation:spin 16s linear infinite}
+  .orbit::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 14px var(--ice)}
+  .orbit.o-2{inset:-40px;border-color:rgba(103,232,249,.1);animation-duration:24s;animation-direction:reverse}
+  .orbit.o-2::after{background:var(--rose);box-shadow:0 0 14px var(--rose)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:40px;background:var(--panel);border:1px solid var(--brd);font-size:13.5px;color:var(--muted);margin-bottom:26px;backdrop-filter:blur(8px)}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 10px var(--ice);animation:blink 2s infinite}
+  @keyframes blink{50%{opacity:.3}}
+  .wordmark{font-family:'Unbounded';font-weight:900;font-size:clamp(54px,11vw,138px);letter-spacing:.08em;line-height:1;margin-bottom:18px;
+    background:linear-gradient(180deg,#fff 10%,#c4b5fd 55%,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 34px rgba(139,92,246,.45))}
+  h1.hero{font-size:clamp(22px,3.4vw,38px);font-weight:600;margin-bottom:22px}
+  .grad{background:linear-gradient(110deg,var(--lilac),var(--ice) 45%,var(--rose) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:grad 6s linear infinite}
   @keyframes grad{to{background-position:200% center}}
-  .sub{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:640px;margin:0 auto 40px}
+  .sub{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:640px;margin:0 auto 38px}
   .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
-  .trust{color:var(--faint);font-size:14px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+  .trust{color:var(--faint);font-size:14px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
   .trust b{color:var(--muted);font-weight:600}
 
-  .shield-hero{width:120px;height:120px;margin:0 auto 34px;position:relative}
-  .shield-hero svg{width:100%;height:100%;filter:drop-shadow(0 0 30px rgba(46,230,166,.55));animation:breathe 4s ease-in-out infinite}
-  @keyframes breathe{50%{transform:translateY(-8px) scale(1.03)}}
-  .ring{position:absolute;inset:-18px;border:1.5px dashed rgba(46,230,166,.35);border-radius:50%;animation:spin 18s linear infinite}
-  .ring.r2{inset:-34px;border-color:rgba(53,210,255,.18);animation-duration:26s;animation-direction:reverse}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
-  /* ---------- App mock ---------- */
-  .mock-wrap{margin:70px auto 0;max-width:900px;perspective:1600px}
-  .mock{background:linear-gradient(160deg,#0e1120,#090b14);border:1px solid var(--panel-brd);border-radius:18px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;transform:rotateX(14deg);transform-origin:top center;transition:transform .6s}
-  .mock-wrap:hover .mock{transform:rotateX(4deg)}
-  .mock-top{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--panel-brd);background:rgba(255,255,255,.02)}
-  .dotwin{width:12px;height:12px;border-radius:50%}
+  /* ---------- Макет программы ---------- */
+  .mock-wrap{margin:70px auto 0;max-width:920px;perspective:1600px}
+  .mock{background:linear-gradient(160deg,#100c22,#08060f);border:1px solid var(--brd);border-radius:18px;overflow:hidden;box-shadow:0 40px 110px -30px rgba(76,29,149,.8),0 0 0 1px rgba(255,255,255,.03) inset;transform:rotateX(14deg);transform-origin:top center;transition:transform .6s}
+  .mock-wrap:hover .mock{transform:rotateX(3deg)}
+  .mock-top{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--brd);background:rgba(255,255,255,.02)}
+  .dw{width:12px;height:12px;border-radius:50%}
   .mock-title{margin-left:12px;font-size:13px;color:var(--faint)}
-  .mock-body{display:grid;grid-template-columns:200px 1fr;min-height:300px}
-  .mock-side{border-right:1px solid var(--panel-brd);padding:16px 12px;background:rgba(255,255,255,.015)}
-  .mock-side .mi{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;font-size:13.5px;color:var(--muted);margin-bottom:4px}
-  .mock-side .mi.on{background:linear-gradient(90deg,rgba(46,230,166,.16),transparent);color:var(--txt)}
-  .mock-side .mi i{width:7px;height:7px;border-radius:2px;background:currentColor;opacity:.6}
+  .mock-body{display:grid;grid-template-columns:200px 1fr;min-height:300px;text-align:left}
+  @media(max-width:640px){.mock-body{grid-template-columns:1fr}.mock-side{display:none}}
+  .mock-side{border-right:1px solid var(--brd);padding:16px 12px;background:rgba(255,255,255,.015)}
+  .mi{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;font-size:13.5px;color:var(--muted);margin-bottom:4px}
+  .mi.on{background:linear-gradient(90deg,rgba(139,92,246,.22),transparent);color:var(--txt)}
+  .mi i{width:7px;height:7px;border-radius:2px;background:currentColor;opacity:.6}
   .mock-main{padding:20px}
-  .report-card{background:rgba(255,255,255,.03);border:1px solid var(--panel-brd);border-left:3px solid var(--pink);border-radius:12px;padding:16px;margin-bottom:12px;animation:slideIn .6s both}
-  .report-card:nth-child(2){border-left-color:var(--cyan);animation-delay:.15s}
-  .report-card:nth-child(3){border-left-color:var(--emerald);animation-delay:.3s}
-  @keyframes slideIn{from{opacity:0;transform:translateX(18px)}}
-  .rc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .rc{background:rgba(255,255,255,.03);border:1px solid var(--brd);border-left:3px solid var(--rose);border-radius:12px;padding:15px 16px;margin-bottom:12px;animation:slide .6s both}
+  .rc:nth-child(2){border-left-color:var(--ice);animation-delay:.15s}
+  .rc:nth-child(3){border-left-color:var(--violet);animation-delay:.3s}
+  @keyframes slide{from{opacity:0;transform:translateX(18px)}}
+  .rc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px}
   .rc-player{font-weight:600;font-size:14.5px}
-  .rc-badge{font-size:11px;padding:3px 9px;border-radius:20px;background:rgba(255,106,213,.16);color:var(--pink)}
-  .rc-badge.cy{background:rgba(53,210,255,.14);color:var(--cyan)}
-  .rc-badge.em{background:rgba(46,230,166,.14);color:var(--emerald)}
+  .tag{font-size:11px;padding:3px 9px;border-radius:20px;background:rgba(244,114,182,.15);color:var(--rose);white-space:nowrap}
+  .tag.ic{background:rgba(103,232,249,.13);color:var(--ice)}
+  .tag.vi{background:rgba(139,92,246,.18);color:var(--lilac)}
   .rc-msg{font-size:13px;color:var(--muted);margin-bottom:8px}
-  .rc-actions{display:flex;gap:7px}
-  .rc-actions span{font-size:11.5px;padding:4px 11px;border-radius:7px;background:rgba(255,255,255,.05);color:var(--faint)}
-  .rc-actions span.go{background:rgba(46,230,166,.16);color:var(--emerald)}
+  .rc-act{display:flex;gap:7px;flex-wrap:wrap}
+  .rc-act span{font-size:11.5px;padding:4px 11px;border-radius:7px;background:rgba(255,255,255,.05);color:var(--faint)}
+  .rc-act span.go{background:rgba(139,92,246,.2);color:var(--lilac)}
 
-  /* ---------- Sections ---------- */
-  section{padding:95px 0;position:relative;z-index:2}
-  .eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;text-align:center}
-  h2.sec{font-size:clamp(30px,4.5vw,48px);text-align:center;margin-bottom:16px}
-  .sec-sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 60px;font-size:17px}
+  /* ---------- Бегущая строка ---------- */
+  .marquee{overflow:hidden;white-space:nowrap;padding:16px 0;border-top:1px solid var(--brd);border-bottom:1px solid var(--brd);background:rgba(255,255,255,.015);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);position:relative;z-index:2}
+  .marquee .track{display:inline-flex;gap:44px;animation:scrollx 26s linear infinite}
+  .marquee span{color:var(--faint);font-family:'Unbounded';font-size:20px;font-weight:700;letter-spacing:.06em}
+  .marquee span.s{color:var(--violet)}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
 
+  /* ---------- Разделы ---------- */
+  section{padding:100px 0;position:relative;z-index:2}
+  .eyebrow{color:var(--lilac);font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;text-align:center}
+  h2.sec{font-size:clamp(30px,4.6vw,50px);text-align:center;margin-bottom:16px}
+  .sec-sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 58px;font-size:17px}
   .reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
 
-  /* feature grid */
+  /* возможности */
   .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   @media(max-width:900px){.feat-grid{grid-template-columns:1fr}}
-  .feat{background:var(--panel);border:1px solid var(--panel-brd);border-radius:var(--radius);padding:30px;position:relative;overflow:hidden;transition:.35s}
-  .feat::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(46,230,166,.1),transparent 60%);opacity:0;transition:.4s}
-  .feat:hover{transform:translateY(-6px);border-color:rgba(46,230,166,.35);background:rgba(255,255,255,.055)}
+  .feat{background:var(--panel);border:1px solid var(--brd);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;transition:.35s}
+  .feat::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.14),transparent 60%);opacity:0;transition:.4s;pointer-events:none}
+  .feat:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.4)}
   .feat:hover::after{opacity:1}
-  .ficon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;background:linear-gradient(135deg,rgba(46,230,166,.2),rgba(53,210,255,.12));border:1px solid rgba(46,230,166,.25)}
-  .ficon svg{width:27px;height:27px;stroke:var(--emerald)}
+  .ficon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;margin-bottom:20px;background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(103,232,249,.1));border:1px solid rgba(167,139,250,.3)}
+  .ficon svg{width:26px;height:26px;stroke:var(--lilac)}
   .feat h3{font-size:19px;margin-bottom:10px;font-family:'Golos Text';font-weight:700;letter-spacing:0}
   .feat p{color:var(--muted);font-size:15px}
 
-  /* stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{text-align:center;padding:34px 18px;background:var(--panel);border:1px solid var(--panel-brd);border-radius:var(--radius)}
-  .stat .num{font-family:'Unbounded';font-size:clamp(34px,5vw,52px);font-weight:800;background:linear-gradient(120deg,var(--emerald),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .stat .lbl{color:var(--muted);font-size:14.5px;margin-top:6px}
+  /* как установить */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+  @media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--brd);border-radius:var(--r);padding:30px 26px;position:relative;transition:.35s}
+  .step:hover{border-color:rgba(167,139,250,.4);transform:translateY(-4px)}
+  .step .n{font-family:'Unbounded';font-size:15px;font-weight:800;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--ice));color:#fff;margin-bottom:18px;box-shadow:0 8px 24px -6px rgba(139,92,246,.7)}
+  .step h3{font-size:18px;margin-bottom:9px;font-family:'Golos Text';letter-spacing:0}
+  .step p{color:var(--muted);font-size:14.5px}
+  .step code{font-family:inherit;font-size:13.5px;padding:2px 7px;border-radius:6px;background:rgba(139,92,246,.18);color:var(--lilac)}
+  .req{margin:34px auto 0;max-width:760px;display:flex;gap:14px;align-items:flex-start;padding:18px 22px;border-radius:16px;background:rgba(103,232,249,.06);border:1px solid rgba(103,232,249,.2);color:var(--muted);font-size:14.5px}
+  .req svg{flex:none;width:22px;height:22px;stroke:var(--ice);margin-top:1px}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
-  @media(max-width:900px){.steps{grid-template-columns:1fr}}
-  .step{background:var(--panel);border:1px solid var(--panel-brd);border-radius:var(--radius);padding:32px;position:relative}
-  .step .n{font-family:'Unbounded';font-size:15px;font-weight:700;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--emerald),var(--cyan));color:#042018;margin-bottom:18px}
-  .step h3{font-size:19px;margin-bottom:9px;font-family:'Golos Text';letter-spacing:0}
-  .step p{color:var(--muted);font-size:15px}
+  /* безопасность */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+  @media(max-width:900px){.split{grid-template-columns:1fr;gap:34px}}
+  .split h2{text-align:left;font-size:clamp(28px,4vw,44px);margin-bottom:24px}
+  .checks{list-style:none}
+  .checks li{display:flex;gap:15px;margin-bottom:20px}
+  .ck{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(139,92,246,.16);display:grid;place-items:center;border:1px solid rgba(167,139,250,.32)}
+  .ck svg{width:16px;height:16px;stroke:var(--lilac)}
+  .checks b{display:block;font-size:16.5px;margin-bottom:2px}
+  .checks span{color:var(--muted);font-size:14.5px}
+  .vault{background:linear-gradient(160deg,rgba(139,92,246,.12),rgba(103,232,249,.04));border:1px solid var(--brd);border-radius:28px;padding:54px 40px;text-align:center;position:relative;overflow:hidden}
+  .vault::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.3),transparent 70%);top:-120px;left:50%;transform:translateX(-50%)}
+  .vault svg{width:120px;height:120px;position:relative;filter:drop-shadow(0 0 26px rgba(167,139,250,.6))}
+  .vault .lbl{margin-top:20px;font-family:'Unbounded';font-weight:700;font-size:17px;position:relative}
+  .vault .sl{color:var(--muted);font-size:14px;margin-top:6px;position:relative}
 
-  /* security split */
-  .sec-split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-  @media(max-width:900px){.sec-split{grid-template-columns:1fr;gap:34px}}
-  .sec-split h2{text-align:left;font-size:clamp(28px,4vw,42px);margin-bottom:22px}
-  .seclist{list-style:none}
-  .seclist li{display:flex;gap:15px;margin-bottom:20px}
-  .seclist .ck{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(46,230,166,.14);display:grid;place-items:center;border:1px solid rgba(46,230,166,.3)}
-  .seclist .ck svg{width:16px;height:16px;stroke:var(--emerald)}
-  .seclist b{display:block;font-size:16.5px;margin-bottom:2px}
-  .seclist span{color:var(--muted);font-size:14.5px}
-  .lock-art{background:linear-gradient(160deg,rgba(46,230,166,.09),rgba(53,210,255,.04));border:1px solid var(--panel-brd);border-radius:26px;padding:50px;text-align:center;position:relative;overflow:hidden}
-  .lock-art svg{width:130px;height:130px;filter:drop-shadow(0 0 24px rgba(46,230,166,.5))}
-  .lock-art .label{margin-top:20px;font-family:'Unbounded';font-weight:600;font-size:17px}
-  .lock-art .sl{color:var(--muted);font-size:14px;margin-top:6px}
+  /* скачать / подписка */
+  .cta{text-align:center;background:linear-gradient(160deg,rgba(139,92,246,.16),rgba(103,232,249,.05) 60%,rgba(244,114,182,.08));border:1px solid rgba(167,139,250,.22);border-radius:34px;padding:72px 32px;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;width:460px;height:460px;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 70%);border-radius:50%;top:-200px;left:50%;transform:translateX(-50%);pointer-events:none}
+  .cta h2{font-size:clamp(30px,5vw,54px);margin-bottom:18px;position:relative}
+  .cta p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto 34px;position:relative}
+  .plan{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:30px;position:relative}
+  .plan span{padding:8px 16px;border-radius:40px;font-size:14px;background:rgba(255,255,255,.05);border:1px solid var(--brd);color:var(--muted)}
+  .plan span b{color:var(--lilac)}
+  .small{font-size:13.5px;margin-top:22px;color:var(--faint);position:relative}
 
-  /* marquee */
-  .marquee{overflow:hidden;white-space:nowrap;padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-  .marquee .track{display:inline-flex;gap:46px;animation:scrollx 24s linear infinite}
-  .marquee .track span{color:var(--faint);font-family:'Unbounded';font-size:21px;font-weight:600;opacity:.6}
-  @keyframes scrollx{to{transform:translateX(-50%)}}
-
-  /* CTA */
-  .cta-box{text-align:center;background:linear-gradient(160deg,rgba(46,230,166,.1),rgba(139,123,255,.07));border:1px solid var(--panel-brd);border-radius:32px;padding:70px 32px;position:relative;overflow:hidden}
-  .cta-box h2{font-size:clamp(30px,5vw,52px);margin-bottom:18px}
-  .cta-box p{color:var(--muted);font-size:18px;max-width:520px;margin:0 auto 34px}
-  .cta-glow{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(46,230,166,.25),transparent 70%);border-radius:50%;top:-150px;left:50%;transform:translateX(-50%);pointer-events:none}
-
-  /* faq */
-  .faq{max-width:760px;margin:0 auto}
-  .qa{background:var(--panel);border:1px solid var(--panel-brd);border-radius:16px;margin-bottom:12px;overflow:hidden}
+  /* вопросы */
+  .faq{max-width:780px;margin:40px auto 0}
+  .qa{background:var(--panel);border:1px solid var(--brd);border-radius:16px;margin-bottom:12px;overflow:hidden;transition:.25s}
+  .qa[open]{border-color:rgba(167,139,250,.32)}
   .qa summary{padding:20px 24px;cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
   .qa summary::-webkit-details-marker{display:none}
-  .qa summary .plus{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(46,230,166,.14);display:grid;place-items:center;color:var(--emerald);transition:.3s;font-size:18px}
-  .qa[open] summary .plus{transform:rotate(45deg)}
-  .qa .ans{padding:0 24px 22px;color:var(--muted);font-size:15px}
+  .plus{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(139,92,246,.18);display:grid;place-items:center;color:var(--lilac);transition:.3s;font-size:18px}
+  .qa[open] .plus{transform:rotate(45deg)}
+  .ans{padding:0 24px 22px;color:var(--muted);font-size:15px}
 
-  footer{border-top:1px solid var(--panel-brd);padding:50px 0 40px;position:relative;z-index:2}
+  footer{border-top:1px solid var(--brd);padding:50px 0 40px;position:relative;z-index:2}
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
   .foot .muted{color:var(--faint);font-size:13.5px;max-width:460px}
-  .badge-free{display:inline-block;padding:3px 10px;border-radius:7px;background:rgba(46,230,166,.16);color:var(--emerald);font-size:12px;font-weight:600;margin-left:8px;vertical-align:middle}
 </style>
 </head>
 <body>
 
 <canvas id="stars"></canvas>
-<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-<div class="grid-overlay"></div>
+<div class="nebula"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="gridbg"></div>
 
-<!-- NAV -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ede9fe"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="url(#mg)"/><circle cx="17.5" cy="6" r="1.1" fill="#67e8f9"/><circle cx="20.5" cy="9.5" r=".6" fill="#f472b6"/></symbol>
+  </defs>
+</svg>
+
+<!-- МЕНЮ -->
 <nav id="nav">
   <div class="bar">
-    <div class="logo">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3z" fill="url(#lg)"/><path d="M9 12l2 2 4-4" stroke="#042018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#2ee6a6"/><stop offset="1" stop-color="#35d2ff"/></linearGradient></defs></svg>
-      ChatGuardian
-    </div>
+    <a href="#" class="logo"><svg><use href="#moon"/></svg>SILENTRA</a>
     <div class="navlinks">
       <a href="#features">Возможности</a>
-      <a href="#how">Как работает</a>
+      <a href="#install">Как установить</a>
       <a href="#security">Безопасность</a>
       <a href="#faq">Вопросы</a>
     </div>
@@ -236,62 +237,58 @@
   </div>
 </nav>
 
-<!-- HERO -->
+<!-- ПЕРВЫЙ ЭКРАН -->
 <header>
   <div class="wrap">
-    <div class="shield-hero">
-      <div class="ring"></div><div class="ring r2"></div>
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3z" fill="url(#lg2)"/><path d="M9 12l2 2 4-4" stroke="#042018" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#2ee6a6"/><stop offset="1" stop-color="#35d2ff"/></linearGradient></defs></svg>
-    </div>
-    <div class="pill"><span class="dot"></span> Minecraft 1.20.4 · Fabric · один файл</div>
-    <h1 class="hero">Модерация чата<br><span class="grad">на автопилоте</span></h1>
-    <p class="sub">ChatGuardian сам следит за игровым чатом, ловит мат, оскорбления, спам и рекламу, делает скриншот нарушения и готовит наказание. Вам остаётся только нажать кнопку.</p>
+    <div class="moon"><div class="orbit"></div><div class="orbit o-2"></div><svg><use href="#moon"/></svg></div>
+    <div class="pill"><span class="dot"></span> Minecraft 1.20.4 · Fabric · Windows</div>
+    <div class="wordmark">SILENTRA</div>
+    <h1 class="hero">Тишина в чате. <span class="grad">Порядок на сервере.</span></h1>
+    <p class="sub">Silentra сама следит за игровым чатом, ловит мат, оскорбления, спам и рекламу, делает скриншот нарушения и готовит наказание. Вам остаётся только нажать кнопку.</p>
     <div class="hero-cta">
       <a href="https://github.com/nikitalillie8-blip/chatguardian/releases/latest/download/ChatGuardianDesktop.exe" class="btn btn-primary">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#042018" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        Скачать бесплатно
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        Скачать Silentra
       </a>
-      <a href="#how" class="btn btn-ghost">Как это работает</a>
+      <a href="#install" class="btn btn-ghost">Как установить</a>
     </div>
     <div class="trust">
-      <span><b>0 ₽</b> — полностью бесплатно</span>
-      <span><b>Локально</b> — данные на вашем ПК</span>
-      <span><b>Без пароля</b> Minecraft</span>
+      <span><b>Скачать</b> — бесплатно</span>
+      <span><b>Доступ</b> — по подписке</span>
+      <span><b>Без пароля</b> от Minecraft</span>
     </div>
 
-    <!-- APP MOCK -->
+    <!-- макет программы -->
     <div class="mock-wrap reveal">
       <div class="mock">
         <div class="mock-top">
-          <span class="dotwin" style="background:#ff5f57"></span>
-          <span class="dotwin" style="background:#febc2e"></span>
-          <span class="dotwin" style="background:#28c840"></span>
-          <span class="mock-title">ChatGuardian Desktop — Отчёты</span>
+          <span class="dw" style="background:#ff5f57"></span><span class="dw" style="background:#febc2e"></span><span class="dw" style="background:#28c840"></span>
+          <span class="mock-title">Silentra — Отчёты</span>
         </div>
         <div class="mock-body">
           <div class="mock-side">
             <div class="mi on"><i></i> Отчёты</div>
             <div class="mi"><i></i> Наказания</div>
             <div class="mi"><i></i> Игроки</div>
-            <div class="mi"><i></i> Статистика</div>
             <div class="mi"><i></i> Словарь</div>
+            <div class="mi"><i></i> Мод</div>
             <div class="mi"><i></i> Настройки</div>
           </div>
           <div class="mock-main">
-            <div class="report-card">
-              <div class="rc-head"><span class="rc-player">Player_Alpha</span><span class="rc-badge">Оскорбления</span></div>
+            <div class="rc">
+              <div class="rc-head"><span class="rc-player">Player_Alpha</span><span class="tag">Оскорбления</span></div>
               <div class="rc-msg">«ты полный нуб, уходи с сервера»</div>
-              <div class="rc-actions"><span class="go">Мут 30м</span><span>Отчёт</span><span>Игнор</span></div>
+              <div class="rc-act"><span class="go">Мут 30м</span><span>Отчёт</span><span>Игнор</span></div>
             </div>
-            <div class="report-card">
-              <div class="rc-head"><span class="rc-player">xXDarkXx</span><span class="rc-badge cy">Реклама</span></div>
+            <div class="rc">
+              <div class="rc-head"><span class="rc-player">xXDarkXx</span><span class="tag ic">Реклама</span></div>
               <div class="rc-msg">«заходи на другой сервер mc.spam...»</div>
-              <div class="rc-actions"><span class="go">Бан</span><span>Отчёт</span><span>Игнор</span></div>
+              <div class="rc-act"><span class="go">Бан</span><span>Отчёт</span><span>Игнор</span></div>
             </div>
-            <div class="report-card">
-              <div class="rc-head"><span class="rc-player">Steve_2012</span><span class="rc-badge em">Спам</span></div>
+            <div class="rc">
+              <div class="rc-head"><span class="rc-player">Steve_2012</span><span class="tag vi">Спам</span></div>
               <div class="rc-msg">«!!!!!!!!!!!!!!!!!!!!!!!!!!!!!»</div>
-              <div class="rc-actions"><span class="go">Мут 10м</span><span>Отчёт</span><span>Игнор</span></div>
+              <div class="rc-act"><span class="go">Мут 10м</span><span>Отчёт</span><span>Игнор</span></div>
             </div>
           </div>
         </div>
@@ -300,20 +297,20 @@
   </div>
 </header>
 
-<!-- MARQUEE -->
-<div class="marquee reveal">
+<!-- БЕГУЩАЯ СТРОКА -->
+<div class="marquee">
   <div class="track">
-    <span>МАТ</span><span>•</span><span>ОСКОРБЛЕНИЯ</span><span>•</span><span>СПАМ</span><span>•</span><span>РЕКЛАМА</span><span>•</span><span>ФЛУД</span><span>•</span><span>ССЫЛКИ</span><span>•</span>
-    <span>МАТ</span><span>•</span><span>ОСКОРБЛЕНИЯ</span><span>•</span><span>СПАМ</span><span>•</span><span>РЕКЛАМА</span><span>•</span><span>ФЛУД</span><span>•</span><span>ССЫЛКИ</span><span>•</span>
+    <span>МАТ</span><span class="s">✦</span><span>ОСКОРБЛЕНИЯ</span><span class="s">✦</span><span>СПАМ</span><span class="s">✦</span><span>РЕКЛАМА</span><span class="s">✦</span><span>ФЛУД</span><span class="s">✦</span><span>ССЫЛКИ</span><span class="s">✦</span>
+    <span>МАТ</span><span class="s">✦</span><span>ОСКОРБЛЕНИЯ</span><span class="s">✦</span><span>СПАМ</span><span class="s">✦</span><span>РЕКЛАМА</span><span class="s">✦</span><span>ФЛУД</span><span class="s">✦</span><span>ССЫЛКИ</span><span class="s">✦</span>
   </div>
 </div>
 
-<!-- FEATURES -->
+<!-- ВОЗМОЖНОСТИ -->
 <section id="features">
   <div class="wrap">
     <div class="eyebrow reveal">Возможности</div>
     <h2 class="sec reveal">Всё для модератора в одном месте</h2>
-    <p class="sec-sub reveal">Мод в игре ловит нарушения, программа на компьютере помогает с ними разбираться. Вместе — умный помощник, который не спит.</p>
+    <p class="sec-sub reveal">Мод в игре ловит нарушения, программа на компьютере помогает с ними разбираться. Вместе — помощник, который не спит.</p>
     <div class="feat-grid">
       <div class="feat reveal">
         <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
@@ -323,7 +320,7 @@
       <div class="feat reveal">
         <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
         <h3>Скриншот нарушения</h3>
-        <p>Сам снимает окно игры с чатом в момент нарушения — доказательство всегда под рукой. Рабочий стол на снимок не попадает.</p>
+        <p>Сама снимает окно игры с чатом в момент нарушения — доказательство всегда под рукой. Рабочий стол на снимок не попадает.</p>
       </div>
       <div class="feat reveal">
         <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
@@ -336,100 +333,97 @@
         <p>Все нарушения с поиском по нику, фильтром по дате и категории. Видно, кто и сколько раз нарушал. Экспорт в PDF и CSV.</p>
       </div>
       <div class="feat reveal">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3z"/></svg></div>
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
         <h3>Гибкий словарь</h3>
         <p>Свои слова, фразы и категории: «Мат», «Реклама», «Оскорбления». Целые слова или части, исключения и мгновенная проверка текста.</p>
       </div>
       <div class="feat reveal">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5M17 3l3 4-3 4M7 13l-3 4 3 4"/></svg></div>
-        <h3>Установка в один клик</h3>
-        <p>Программа сама поставит мод в папку игры — искать файлы вручную не нужно. Поддержка TLauncher, Lunar, Prism и официального лаунчера.</p>
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></div>
+        <h3>Мод скачивается сам</h3>
+        <p>Раздел «Мод» в программе скачает свежую версию из интернета, проверит файл и положит его в папку mods. Искать JAR вручную не нужно.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<section style="padding-top:20px">
+<!-- КАК УСТАНОВИТЬ -->
+<section id="install">
   <div class="wrap">
-    <div class="stats">
-      <div class="stat reveal"><div class="num" data-to="0">0 ₽</div><div class="lbl">цена — бесплатно навсегда</div></div>
-      <div class="stat reveal"><div class="num" data-to="1">1 файл</div><div class="lbl">весь мод в одном JAR</div></div>
-      <div class="stat reveal"><div class="num" data-to="100">100%</div><div class="lbl">данные хранятся локально</div></div>
-      <div class="stat reveal"><div class="num" data-to="247">24/7</div><div class="lbl">следит, пока вы играете</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW -->
-<section id="how">
-  <div class="wrap">
-    <div class="eyebrow reveal">Как работает</div>
-    <h2 class="sec reveal">Три шага до порядка в чате</h2>
-    <p class="sec-sub reveal">Никаких сложных настроек. Поставили — и мод сразу на страже.</p>
+    <div class="eyebrow reveal">Как установить</div>
+    <h2 class="sec reveal">Четыре шага — и чат под защитой</h2>
+    <p class="sec-sub reveal">Без ручного копирования файлов и сложных настроек.</p>
     <div class="steps">
-      <div class="step reveal"><div class="n">01</div><h3>Поставьте мод</h3><p>Запустите программу и нажмите «Установить мод в игру». Или положите один JAR-файл в папку <b>mods</b>. Готово.</p></div>
-      <div class="step reveal"><div class="n">02</div><h3>Настройте словарь</h3><p>Впишите слова и фразы, за которыми нужно следить, и команду наказания вашего сервера. На всё — 5 минут.</p></div>
-      <div class="step reveal"><div class="n">03</div><h3>Играйте спокойно</h3><p>Мод сам ловит нарушения, показывает уведомление со скриншотом и готовой командой. Нажали — и нарушитель наказан.</p></div>
+      <div class="step reveal"><div class="n">01</div><h3>Скачайте программу</h3><p>Нажмите «Скачать Silentra» и запустите файл. Если Windows покажет синее окно — «Подробнее» → «Выполнить в любом случае».</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>Войдите в аккаунт</h3><p>Зарегистрируйтесь или войдите. Доступ к программе работает по подписке.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>Поставьте мод</h3><p>Откройте раздел <code>Мод</code> и нажмите <code>Скачать мод</code>. Программа сама положит его в папку mods.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>Запустите Minecraft</h3><p>Зайдите в игру с Fabric 1.20.4. Мод свяжется с программой и начнёт следить за чатом.</p></div>
+    </div>
+    <div class="req reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <div>Нужно: <b>Windows</b>, <b>Minecraft Java 1.20.4</b> и <b>Fabric Loader</b>. Перед установкой мода закройте Minecraft — старая версия мода не удаляется, а сохраняется в резервную копию.</div>
     </div>
   </div>
 </section>
 
-<!-- SECURITY -->
+<!-- БЕЗОПАСНОСТЬ -->
 <section id="security">
   <div class="wrap">
-    <div class="sec-split">
+    <div class="split">
       <div class="reveal">
         <div class="eyebrow" style="text-align:left">Безопасность</div>
         <h2>Ваши данные — только ваши</h2>
-        <ul class="seclist">
+        <ul class="checks">
           <li><div class="ck"><svg fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>Пароль Minecraft не нужен</b><span>Мод не спрашивает и не хранит пароль от игры. Никогда.</span></div></li>
-          <li><div class="ck"><svg fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>Всё хранится на вашем компьютере</b><span>Отчёты, скриншоты и настройки лежат локально и никуда не отправляются.</span></div></li>
-          <li><div class="ck"><svg fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>Шифрование мастер-паролем</b><span>Базу и скриншоты можно закрыть надёжным шифрованием — без пароля их не открыть.</span></div></li>
-          <li><div class="ck"><svg fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>Привязка к компьютеру</b><span>Мод можно привязать к вашему ПК, чтобы его нельзя было просто скопировать и запустить у себя.</span></div></li>
+          <li><div class="ck"><svg fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>Отчёты на вашем компьютере</b><span>Отчёты, скриншоты и настройки хранятся локально.</span></div></li>
+          <li><div class="ck"><svg fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>Шифрование мастер-паролем</b><span>Базу и скриншоты можно закрыть шифрованием — без пароля их не открыть.</span></div></li>
+          <li><div class="ck"><svg fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>Проверенный мод</b><span>Программа скачивает мод и сверяет контрольную сумму SHA-256 — повреждённый или подменённый файл не установится.</span></div></li>
           <li><div class="ck"><svg fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><b>Честная игра</b><span>Мод отправляет команды от вашего имени. Никаких обходов прав и правил сервера.</span></div></li>
         </ul>
       </div>
-      <div class="lock-art reveal">
-        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="url(#lk)"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#2ee6a6" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="#042018"/><path d="M12 15.6v2" stroke="#042018" stroke-width="1.8" stroke-linecap="round"/><defs><linearGradient id="lk" x1="4" y1="10" x2="20" y2="21"><stop stop-color="#2ee6a6"/><stop offset="1" stop-color="#35d2ff"/></linearGradient></defs></svg>
-        <div class="label">Локально и под защитой</div>
-        <div class="sl">AES-256 · мастер-пароль · привязка к ПК</div>
+      <div class="vault reveal">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="url(#mg)"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="#1e1036"/><path d="M12 15.6v2" stroke="#1e1036" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <div class="lbl">Локально и под защитой</div>
+        <div class="sl">шифрование · мастер-пароль · привязка к ПК</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA / DOWNLOAD -->
+<!-- СКАЧАТЬ -->
 <section id="download">
   <div class="wrap">
-    <div class="cta-box reveal">
-      <div class="cta-glow"></div>
-      <h2>Готовы навести порядок?</h2>
-      <p>Скачайте ChatGuardian и подарите своему серверу чистый чат. Бесплатно, без регистрации сервера и без скрытых платежей.</p>
-      <div class="hero-cta">
-        <a href="https://github.com/nikitalillie8-blip/chatguardian/releases/latest/download/ChatGuardianDesktop.exe" class="btn btn-primary" id="dlBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#042018" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-          Скачать ChatGuardian
-        </a>
-        <a href="#features" class="btn btn-ghost">Посмотреть возможности</a>
+    <div class="cta reveal">
+      <h2>Наведи тишину в чате</h2>
+      <p>Скачайте Silentra и подарите своему серверу чистый чат.</p>
+      <div class="plan">
+        <span>Скачать — <b>бесплатно</b></span>
+        <span>Пользоваться — <b>по подписке</b></span>
       </div>
-      <p style="font-size:13.5px;margin-top:22px;color:var(--faint)">Minecraft Java 1.20.4 · Fabric · Windows · мод программа скачает и поставит сама (раздел «Мод»)</p>
+      <div class="hero-cta">
+        <a href="https://github.com/nikitalillie8-blip/chatguardian/releases/latest/download/ChatGuardianDesktop.exe" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Скачать Silentra
+        </a>
+        <a href="#install" class="btn btn-ghost">Как установить</a>
+      </div>
+      <p class="small">Windows · Minecraft Java 1.20.4 · Fabric · мод программа скачает и поставит сама</p>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- ВОПРОСЫ -->
 <section id="faq" style="padding-top:20px">
   <div class="wrap">
     <div class="eyebrow reveal">Вопросы</div>
     <h2 class="sec reveal">Коротко о главном</h2>
-    <div class="faq" style="margin-top:40px">
-      <details class="qa reveal"><summary>Это бесплатно?<span class="plus">+</span></summary><div class="ans">Да, полностью. ChatGuardian бесплатен, без подписок и скрытых платежей.</div></details>
+    <div class="faq">
+      <details class="qa reveal"><summary>Сколько это стоит?<span class="plus">+</span></summary><div class="ans">Скачать программу можно бесплатно. Пользоваться ей можно по подписке: после установки войдите в аккаунт — программа покажет, есть ли у вас доступ.</div></details>
       <details class="qa reveal"><summary>Это чит? Меня забанят?<span class="plus">+</span></summary><div class="ans">Нет. Мод только помогает модератору: читает чат и отправляет команды <b>от вашего имени</b>, как если бы вы набрали их сами. Никаких обходов правил сервера в нём нет. Если у вас нет прав на мут — сервер команду отклонит.</div></details>
-      <details class="qa reveal"><summary>Нужен ли мой пароль от Minecraft?<span class="plus">+</span></summary><div class="ans">Нет и никогда. Мод не спрашивает пароль от игры. Для программы можно создать отдельный локальный аккаунт, он хранится только у вас.</div></details>
+      <details class="qa reveal"><summary>Нужен ли мой пароль от Minecraft?<span class="plus">+</span></summary><div class="ans">Нет и никогда. Мод не спрашивает пароль от игры.</div></details>
+      <details class="qa reveal"><summary>Где взять сам мод?<span class="plus">+</span></summary><div class="ans">Отдельно скачивать не нужно. В программе откройте раздел «Мод» и нажмите «Скачать мод» — она скачает свежую версию, проверит её и поставит в папку mods.</div></details>
+      <details class="qa reveal"><summary>Windows пишет «Windows защитила ваш компьютер». Что делать?<span class="plus">+</span></summary><div class="ans">У программы пока нет платной цифровой подписи, поэтому Windows её не узнаёт. Нажмите «Подробнее» → «Выполнить в любом случае».</div></details>
       <details class="qa reveal"><summary>Какие лаунчеры поддерживаются?<span class="plus">+</span></summary><div class="ans">TLauncher, Lunar Client, Prism Launcher, MultiMC и официальный лаунчер Minecraft. Нужен Minecraft Java 1.20.4 с Fabric.</div></details>
       <details class="qa reveal"><summary>Нужно ли ставить мод на сервер?<span class="plus">+</span></summary><div class="ans">Нет. Мод работает только у вас на клиенте и действует на любом сервере, где вы играете.</div></details>
-      <details class="qa reveal"><summary>Куда деваются мои данные?<span class="plus">+</span></summary><div class="ans">Остаются на вашем компьютере. Отчёты, скриншоты и настройки по умолчанию никуда не отправляются, а при желании их можно зашифровать мастер-паролем.</div></details>
     </div>
   </div>
 </section>
@@ -437,35 +431,31 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <div class="logo" style="margin-bottom:10px">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3z" fill="url(#lg3)"/><path d="M9 12l2 2 4-4" stroke="#042018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg3" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#2ee6a6"/><stop offset="1" stop-color="#35d2ff"/></linearGradient></defs></svg>
-        ChatGuardian <span class="badge-free">бесплатно</span>
-      </div>
-      <p class="muted">Умный помощник модератора для Minecraft. Мод для игры и программа для компьютера. Создано для честной игры и чистого чата.</p>
+      <div class="logo" style="margin-bottom:10px"><svg><use href="#moon"/></svg>SILENTRA</div>
+      <p class="muted">Помощник модератора для Minecraft. Мод для игры и программа для компьютера — для честной игры и чистого чата.</p>
     </div>
-    <div class="muted">© 2026 ChatGuardian · Minecraft 1.20.4 · Fabric<br>Minecraft — товарный знак Mojang/Microsoft. Проект не связан с ними официально.</div>
+    <div class="muted">© 2026 Silentra · Minecraft 1.20.4 · Fabric<br>Minecraft — товарный знак Mojang/Microsoft. Проект не связан с ними официально.</div>
   </div>
 </footer>
 
 <script>
-  // nav scroll
+  // меню становится плотным при прокрутке
   const nav=document.getElementById('nav');
   addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
 
-  // reveal on scroll
-  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  // плавное появление блоков
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-  // feature spotlight follow cursor
-  document.querySelectorAll('.feat').forEach(f=>{
-    f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')});
-  });
+  // подсветка карточек за курсором
+  document.querySelectorAll('.feat').forEach(f=>f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 
-  // starfield canvas
+  // звёздное небо с мерцанием
   const c=document.getElementById('stars'),x=c.getContext('2d');let w,h,pts;
-  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:Math.min(90,Math.floor(w/18))},()=>({x:Math.random()*w,y:Math.random()*h,v:.15+Math.random()*.4,r:Math.random()*1.6+.3}))}
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:Math.min(120,Math.floor(w/14))},()=>({x:Math.random()*w,y:Math.random()*h,v:.08+Math.random()*.3,r:Math.random()*1.5+.3,t:Math.random()*6.28}))}
   rs();addEventListener('resize',rs);
-  (function loop(){x.clearRect(0,0,w,h);for(const p of pts){p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(120,220,200,'+(p.r/2.2)+')';x.fill()}requestAnimationFrame(loop)})();
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function loop(){x.clearRect(0,0,w,h);for(const p of pts){if(!still){p.y-=p.v;p.t+=.03;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}}const a=.35+.35*Math.sin(p.t);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(196,181,253,'+a+')';x.fill()}requestAnimationFrame(loop)})();
 </script>
 </body>
 </html>
