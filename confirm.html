@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Silentra — почта</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z' fill='%23a78bfa'/%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:grid;place-items:center;padding:24px;font-family:'Segoe UI',system-ui,sans-serif;color:#f1eefc;line-height:1.6;
+    background:radial-gradient(ellipse at 20% 10%,rgba(139,92,246,.28),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(103,232,249,.14),transparent 50%),#05040b}
+  .card{max-width:480px;width:100%;background:#110e21;border:1px solid #2a2348;border-radius:22px;padding:36px 32px;box-shadow:0 30px 80px -30px rgba(139,92,246,.5)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;margin-bottom:26px}
+  .logo svg{width:30px;height:30px}
+  h1{font-size:24px;margin-bottom:10px}
+  p{color:#a39fbf;margin-bottom:12px}
+  .ok{color:#34d399}.bad{color:#fbbf24}
+  button,a.btn{display:inline-block;margin-top:10px;padding:12px 22px;border-radius:12px;border:none;font:600 15px inherit;font-family:inherit;color:#fff;cursor:pointer;text-decoration:none;
+    background:linear-gradient(135deg,#8b5cf6,#67e8f9)}
+  code{display:block;word-break:break-all;background:#07060f;border:1px solid #2a2348;border-radius:10px;padding:10px;font-size:12px;color:#c4b5fd;margin-top:8px;max-height:90px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#a78bfa"/></svg>SILENTRA</div>
+  <div id="box"></div>
+</div>
+<script>
+  // Адрес с данными входа не меняем и никуда не отправляем: он нужен, только если пользователь сам вставит его в программу.
+  var h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+  var err = h.get('error_description') || q.get('error_description');
+  var type = h.get('type') || q.get('type');
+  var box = document.getElementById('box');
+  function show(html){ box.innerHTML = html; }
+  if (err) {
+    show('<h1 class="bad">Ссылка не сработала</h1><p>Ссылка из письма устарела или уже была использована.</p>' +
+         '<p>Если вы уже подтверждали почту — просто вернитесь в программу Silentra и нажмите «Войти».</p>' +
+         '<p>Если нет — зарегистрируйтесь ещё раз или запросите новое письмо в программе.</p>');
+  } else if (type === 'recovery') {
+    show('<h1>Сброс пароля</h1><p>Скопируйте адрес этой страницы и вставьте его в программу Silentra в окне «Забыли пароль?».</p>' +
+         '<button id="copy">Скопировать адрес</button><code id="addr"></code>');
+    document.getElementById('addr').textContent = location.href;
+    document.getElementById('copy').onclick = function(){
+      navigator.clipboard.writeText(location.href).then(function(){ document.getElementById('copy').textContent = 'Скопировано ✓'; });
+    };
+  } else {
+    show('<h1 class="ok">Почта подтверждена ✓</h1><p>Готово! Вернитесь в программу Silentra и нажмите «Войти».</p>' +
+         '<p>Эту вкладку можно закрыть.</p><a class="btn" href="/">На главную</a>');
+  }
+</script>
+</body>
+</html>
